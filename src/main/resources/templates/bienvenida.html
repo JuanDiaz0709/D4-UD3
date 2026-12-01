@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Tienda de libros</title>
+</head>
+<body>
+<h1>Tienda de libros</h1>
+
+<p th:if="${aviso != ''}" th:text="${aviso}"></p>
+
+<form method="post" action="/">
+<label>Tu nombre:</label><br>
+<input type="text" name="usuario" th:value="${usuario}"><br><br>
+<button type="submit">Empezar a comprar</button>
+</form>
+</body>
+</html>

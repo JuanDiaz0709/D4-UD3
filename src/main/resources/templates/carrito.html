@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Carrito</title>
+</head>
+<body>
+<h1>Hola <span th:text="${usuario}"></span></h1>
+
+<p th:if="${aviso != ''}" th:text="${aviso}"></p>
+<p>El stock mostrado es provisional: puede cambiar mientras decides.</p>
+
+<form method="post" action="/carrito">
+<p th:each="fila : ${filas}">
+<span th:text="${fila.nombre}"></span> -
+<span th:text="${fila.precioTexto}"></span> € -
+Stock provisional: <span th:text="${fila.stock}"></span> -
+<input type="number" min="0" th:name="${fila.nombre}" th:value="${fila.cantidad}"> -
+Subtotal: <span th:text="${fila.subtotalTexto}"></span> €
+</p>
+<button type="submit">Actualizar carrito</button>
+</form>
+
+<p>Importe provisional: <span th:text="${total}"></span> €</p>
+
+<form method="post" action="/finalizar">
+<button type="submit">Finalizar compra</button>
+</form>
+
+<p>
+<a href="/reponedor">Reponedor</a>
+<a href="/">Cambiar nombre</a>
+</p>
+</body>
+</html>

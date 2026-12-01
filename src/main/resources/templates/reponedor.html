@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Reponedor</title>
+</head>
+<body>
+<h1>Reponedor</h1>
+<p>Hola <span th:text="${usuario}"></span></p>
+
+<p th:if="${aviso != ''}" th:text="${aviso}"></p>
+
+<form method="post" action="/reponedor">
+<p th:each="fila, iter : ${filas}">
+<span th:text="${fila.nombre}"></span> -
+Stock actual: <span th:text="${fila.stock}"></span> -
+Nuevo stock: <input type="number" min="0" th:name="'stock' + ${iter.index}" th:value="${fila.stock}">
+</p>
+<button type="submit">Actualizar stock</button>
+</form>
+
+<p>
+<a href="/carrito">Volver al carrito</a>
+<a href="/inicializa">Inicializar stock</a>
+</p>
+</body>
+</html>

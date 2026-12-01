@@ -1,0 +1,36 @@
+# Datos generados por la aplicación (NO subir)
+stock.txt
+stock.data
+ventas.log
+*.log
+
+# Archivos generados por Gradle (NO subir)
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Eclipse / Spring Tools Suite (NO subir)
+.classpath
+.project
+.settings/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+bin/
+
+# IntelliJ / VS Code (NO subir)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Memoria y capturas: se entregan aparte
+docs/
+*.pdf
